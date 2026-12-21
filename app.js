@@ -1,4 +1,4 @@
-﻿// DOM Elements
+// DOM Elements
 const searchInput = document.getElementById('searchInput');
 const filtersContainer = document.getElementById('filtersContainer');
 const streamsGrid = document.getElementById('streamsGrid');
@@ -41,7 +41,7 @@ const castQrCode = document.getElementById('castQrCode');
 const btnOpenInYT = document.getElementById('btnOpenInYT');
 
 // API — Cloudflare Worker que fala com o banco Turso
-const API_BASE = 'https://lunera-api.luneramv.workers.dev';
+const API_BASE = 'https://api.luneramv.com';
 
 // Application State
 let movies = []; // filmes da PÁGINA ATUAL (não a base inteira)
@@ -311,7 +311,7 @@ const translations = {
         filter_horror: 'Horror e Suspense',
         filter_scifi: 'Fantascienza e Fantasy',
         filter_documentary: 'Documentari',
-        filter_drama: 'Drammatico e Romantico',
+        filter_drama: 'Dramma e Romanzo',
         filter_family: 'Famiglia e Bambini',
         filter_other: 'Altri Film',
         filter_mylist: '<i class="fa-solid fa-bookmark" style="margin-right: 5px;"></i> La Mia Lista',
@@ -349,7 +349,7 @@ const translations = {
         cat_horror: 'Horror e Suspense',
         cat_scifi: 'Fantascienza e Fantasy',
         cat_documentary: 'Documentario',
-        cat_drama: 'Drammatico e Romantico',
+        cat_drama: 'Dramma e Romanzo',
         cat_family: 'Famiglia e Bambini',
         cat_other: 'Film',
         error_load_title: 'Errore nel caricamento dei film',
@@ -727,8 +727,8 @@ const translations = {
         filter_horror: 'हॉरर & थ्रिलर',
         filter_scifi: 'साइ-फ़ाई & फ़ैंटेसी',
         filter_documentary: 'वृत्तचित्र',
-        filter_drama: 'ड्रामा & रोमांस',
-        filter_family: 'परिवार & बच्चे',
+        filter_drama: 'ड्रामा और रोमांस',
+        filter_family: 'पारिवारिक और बच्चे',
         filter_other: 'अन्य फ़िल्में',
         filter_mylist: '<i class="fa-solid fa-bookmark" style="margin-right: 5px;"></i> मेरी सूची',
         available_movies: 'उपलब्ध फ़िल्में',
@@ -765,8 +765,8 @@ const translations = {
         cat_horror: 'हॉरर & थ्रिलर',
         cat_scifi: 'साइ-फ़ाई & फ़ैंटेसी',
         cat_documentary: 'वृत्तचित्र',
-        cat_drama: 'ड्रामा & रोमांस',
-        cat_family: 'परिवार & बच्चे',
+        cat_drama: 'ड्रामा और रोमांस',
+        cat_family: 'पारिवारिक और बच्चे',
         cat_other: 'फ़िल्म',
         error_load_title: 'फ़िल्में लोड करने में त्रुटि',
         error_load_desc: 'जांचें कि "filmes.js" या "filmes.json" फ़ाइल मौजूद है या प्रोजेक्ट फ़ोल्डर में "atualizar.bat" चलाएं।',
@@ -936,7 +936,7 @@ const translations = {
         filter_scifi: '科幻与奇幻',
         filter_documentary: '纪录片',
         filter_drama: '剧情与爱情',
-        filter_family: '家庭与儿童',
+        filter_family: '家庭与少儿',
         filter_other: '其他电影',
         filter_mylist: '<i class="fa-solid fa-bookmark" style="margin-right: 5px;"></i> 我的列表',
         available_movies: '可观看电影',
@@ -974,7 +974,7 @@ const translations = {
         cat_scifi: '科幻与奇幻',
         cat_documentary: '纪录片',
         cat_drama: '剧情与爱情',
-        cat_family: '家庭与儿童',
+        cat_family: '家庭与少儿',
         cat_other: '电影',
         error_load_title: '加载电影出错',
         error_load_desc: '请检查"filmes.js"或"filmes.json"文件是否存在，或在项目文件夹中运行"atualizar.bat"。',
@@ -1144,7 +1144,7 @@ const translations = {
         filter_scifi: 'Фантастика и фэнтези',
         filter_documentary: 'Документальные',
         filter_drama: 'Драма и мелодрама',
-        filter_family: 'Семья и дети',
+        filter_family: 'Семейные и детские',
         filter_other: 'Другие фильмы',
         filter_mylist: '<i class="fa-solid fa-bookmark" style="margin-right: 5px;"></i> Мой список',
         available_movies: 'Доступные фильмы',
@@ -1182,7 +1182,7 @@ const translations = {
         cat_scifi: 'Фантастика и фэнтези',
         cat_documentary: 'Документальный',
         cat_drama: 'Драма и мелодрама',
-        cat_family: 'Семья и дети',
+        cat_family: 'Семейные и детские',
         cat_other: 'Фильм',
         error_load_title: 'Ошибка загрузки фильмов',
         error_load_desc: 'Проверьте, существует ли файл "filmes.js" или "filmes.json", либо запустите "atualizar.bat" в папке проекта.',
@@ -2115,15 +2115,9 @@ document.addEventListener('DOMContentLoaded', () => {
     setupLanguageSelector();
     loadVisitorCount();
     
-    // Restore saved UI text language (texto do site), sem mexer no filtro
-    // de conteúdo — initApp() já carregou o catálogo respeitando
-    // currentContentLang salvo no localStorage.
-    if (currentLang && currentLang !== 'pt') {
-        setLanguage(currentLang); // sem contentLang: só traduz o texto
-    } else {
-        applyStaticTranslations();
-    }
+    // Restore saved UI text language (texto do site - padrão 'en')
+    setLanguage(currentLang);
     // Destaca a bandeira correspondente ao filtro de conteúdo atual
-    // ('all' por padrão -> nenhuma bandeira específica, mostra tudo).
+    // (ONU 'all' por padrão -> mostra todos os filmes)
     highlightActiveFlag();
 });
